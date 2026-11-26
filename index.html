@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunnyvale 出發｜山海一日公路小旅行（三方案比較）</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #ffffff;
+      --surface-soft: #efeae0;
+      --text: #1f2a2e;
+      --muted: #5c6b70;
+      --ocean: #1b5e7a;
+      --ocean-light: #e5f1f6;
+      --forest: #2d5a43;
+      --forest-light: #e6f0eb;
+      --sunset: #c96a3b;
+      --sunset-light: #faece5;
+      --drive: #4a5568;
+      --drive-light: #edf2f7;
+      --border: #e2ddd2;
+      --shadow: 0 10px 30px rgba(25, 40, 48, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #163d4d 0%, #1b5e7a 55%, #2d5a43 100%);
+      color: #fff;
+      padding: 44px 24px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .hero.theme-b {
+      background: linear-gradient(135deg, #1e4b5f 0%, #2b7a78 55%, #c96a3b 100%);
+    }
+
+    .hero.theme-c {
+      background: linear-gradient(135deg, #1a2a3a 0%, #2b4c6f 55%, #b85438 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Plan Switcher */
+    .plan-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .plan-tab {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.88);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .plan-tab:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .plan-tab.active {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .plan-tab-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      opacity: 0.8;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .plan-tab-name {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 700px;
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Main Content */
+    main { padding: 32px 24px 72px; }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 750;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .overview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .route-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+
+    .route-pill {
+      background: var(--surface-soft);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .route-arrow { color: var(--muted); font-weight: 700; }
+
+    .time-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+    }
+
+    .tb-drive { background: var(--drive); }
+    .tb-trail { background: var(--forest); }
+    .tb-food { background: var(--sunset); }
+    .tb-coast { background: var(--ocean); }
+
+    .time-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .actions-row {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--ocean); color: #fff; box-shadow: 0 4px 12px rgba(27, 94, 122, 0.25); }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .stop-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(25, 40, 48, 0.04);
+    }
+
+    .stop-card.hidden { display: none; }
+
+    .stop-dot {
+      position: absolute;
+      left: -25px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+    }
+
+    .type-drive .stop-dot { background: var(--drive); }
+    .type-trail .stop-dot { background: var(--forest); }
+    .type-food .stop-dot { background: var(--sunset); }
+    .type-coast .stop-dot { background: var(--ocean); }
+
+    .stop-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stop-time { font-weight: 800; font-size: 0.94rem; color: var(--ocean); }
+
+    .tag { font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .tag-drive { background: var(--drive-light); color: var(--drive); }
+    .tag-trail { background: var(--forest-light); color: var(--forest); }
+    .tag-food { background: var(--sunset-light); color: var(--sunset); }
+    .tag-coast { background: var(--ocean-light); color: var(--ocean); }
+
+    .stop-title { font-size: 1.16rem; font-weight: 750; margin-bottom: 6px; }
+    .stop-desc { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+
+    .stop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 650;
+      color: var(--ocean);
+      text-decoration: none;
+    }
+
+    .map-link:hover { text-decoration: underline; }
+
+    /* Bottom Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(25, 40, 48, 0.04);
+    }
+
+    .rest-option {
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rest-option.selected { border-color: var(--sunset); background: var(--sunset-light); }
+
+    .rest-name {
+      font-weight: 750;
+      font-size: 0.98rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rest-note { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .checklist li label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-size: 0.93rem; }
+    .checklist input[type="checkbox"] { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--forest); cursor: pointer; }
+    .checklist li.checked span { text-decoration: line-through; color: var(--muted); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 32px 16px 32px; }
+      main { padding: 22px 16px 56px; }
+      .stop-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="hero">
+    <div class="container">
+      <div class="plan-switcher" id="plan-switcher">
+        <button class="plan-tab active" data-plan="a">
+          <div class="plan-tab-kicker">方案一 · 中半島經典</div>
+          <div class="plan-tab-name">🌲 Half Moon Bay 紅木海岸</div>
+        </button>
+        <button class="plan-tab" data-plan="b">
+          <div class="plan-tab-kicker">方案二 · 南向陽光海灣</div>
+          <div class="plan-tab-name">🏄 Santa Cruz & Capitola</div>
+        </button>
+        <button class="plan-tab" data-plan="c">
+          <div class="plan-tab-kicker">方案三 · 北向峽灣大橋</div>
+          <div class="plan-tab-name">🌉 Sausalito & Marin 海灣</div>
+        </button>
+      </div>
+
+      <div class="badge" id="hero-badge"></div>
+      <h1 id="hero-title"></h1>
+      <p class="hero-sub" id="hero-sub"></p>
+      <div class="stats-grid" id="stats-grid"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="overview-card">
+      <h2 class="section-title">🗺️ 環狀路線總覽</h2>
+      <div class="route-flow" id="route-flow"></div>
+      <div class="time-bar" id="time-bar"></div>
+      <div class="time-legend" id="time-legend"></div>
+      <div class="actions-row">
+        <a class="btn btn-primary" id="full-map-link" target="_blank" rel="noopener" href="#">
+          📍 在 Google Maps 開啟完整路線
+        </a>
+        <button class="btn btn-secondary" onclick="window.print()">🖨️ 列印 / 存成 PDF</button>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">全部行程</button>
+      <button class="filter-btn" data-filter="drive">🚗 公路駕駛</button>
+      <button class="filter-btn" data-filter="trail">🥾 健行步道</button>
+      <button class="filter-btn" data-filter="food">🍽️ 海景午餐</button>
+      <button class="filter-btn" data-filter="coast">🌊 海邊景點</button>
+    </div>
+
+    <section class="timeline" id="timeline"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2 class="section-title">🍴 午餐餐廳切換（三選一）</h2>
+        <p style="font-size: 0.9rem; color: var(--muted);">點擊下方選項，可直接替換上方時間軸的午餐推薦：</p>
+        <div id="rest-options"></div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">🎒 出發前小清單</h2>
+        <p style="font-size: 0.9rem; color: var(--muted);">海邊午後風大、步道早上有露水，建議洋蔥式穿搭：</p>
+        <ul class="checklist" id="checklist">
+          <li><label><input type="checkbox" /> <span>防風保暖外套（海岸體感溫度比 Sunnyvale 低 5–10°F）</span></label></li>
+          <li><label><input type="checkbox" /> <span>好走的運動鞋或健行鞋</span></label></li>
+          <li><label><input type="checkbox" /> <span>太陽眼鏡、防曬與飲用水</span></label></li>
+          <li><label><input type="checkbox" /> <span>手機離線地圖（山區與部分海岸訊號較弱）</span></label></li>
+          <li><label><input type="checkbox" /> <span>熱門海景餐廳建議出發前先看候位或訂位</span></label></li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      Sunnyvale 公路一日遊三方案企劃 · 10:00 AM 出發 — 6:00 PM 返家 · 祝你旅途愉快！
+    </footer>
+  </main>
+
+  <script>
+    const PLANS = {
+      a: {
+        theme: "",
+        badge: "🌲 紅木森林 × 🌊 懸崖海岸 × 🦞 龍蝦堡",
+        title: "方案一：Half Moon Bay 紅木與懸崖海岸線",
+        sub: "車程最輕鬆、山海切換最順暢的經典路線！早上在紅木森林吸芬多精，中午在懸崖海景餐廳大啖海鮮，下午看海豹走斷崖步道，6 點準時回家。",
+        stats: [
+          { label: "行程時間", value: "10:00 – 18:00 (8 小時)" },
+          { label: "預估總車程", value: "約 2 小時 15 分 / 75 mi" },
+          { label: "步道難度", value: "輕鬆～中等 (約 3.5 mi)" },
+          { label: "適合風格", value: "悠閒、森林與海景兼具" }
+        ],
+        route: ["🏠 Sunnyvale", "🌲 Purisima Creek Redwoods", "🦞 Half Moon Bay 午餐", "🦭 Fitzgerald & Devil's Slide", "🏠 Sunnyvale"],
+        timeMix: { drive: 28, trail: 22, food: 19, coast: 31, labels: ["開車 ~2.2h", "森林健行 ~1.8h", "海景午餐 ~1.5h", "海岸散步 ~2.5h"] },
+        fullMapUrl: "https://www.google.com/maps/dir/Sunnyvale,+CA/Purisima+Creek+Redwoods+Open+Space+Preserve,+Skyline+Blvd,+Woodside,+CA/Sam's+Chowder+House,+4210+Cabrillo+Hwy+N,+Half+Moon+Bay,+CA/Fitzgerald+Marine+Reserve,+Moss+Beach,+CA/Devil's+Slide+Trail,+Pacifica,+CA/Sunnyvale,+CA",
+        restaurants: [
+          {
+            name: "Sam's Chowder House",
+            badge: "休閒熱門",
+            short: "龍蝦堡、蛤蜊濃湯、戶外草皮海景座位",
+            title: "Sam's Chowder House（經典懸崖海景海鮮）",
+            desc: "Half Moon Bay 最具代表性的海景餐廳！坐在戶外木棧道或草皮上的 Adirondack 躺椅，看著漁港與海浪吃熱騰騰的 Naked Lobster Roll（龍蝦堡）和新英格蘭蛤蜊濃湯。",
+            meta: ["🦞 必點：Lobster Roll、Clam Chowder", "💡 下午 1 點避開正午尖峰較好入座"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Sam's+Chowder+House+Half+Moon+Bay"
+          },
+          {
+            name: "Moss Beach Distillery",
+            badge: "約會氣氛",
+            short: "懸崖全景、戶外暖爐露台、加州海岸料理",
+            title: "Moss Beach Distillery（懸崖壁爐海景餐廳）",
+            desc: "位於 Moss Beach 懸崖邊的百年歷史餐廳，擁有無遮蔽太平洋海景與戶外生火露台（Seal Cove Patio），距離下一個景點 Fitzgerald Marine Reserve 走路就能到！",
+            meta: ["🔥 特色：戶外火爐海景座", "🦭 旁邊就是海豹保護區"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Moss+Beach+Distillery+CA"
+          },
+          {
+            name: "Miramar Beach Restaurant",
+            badge: "沙灘零距離",
+            short: "緊鄰沙灘、牛排與海鮮、1918 年歷史建築",
+            title: "Miramar Beach Restaurant（沙灘第一排老牌餐廳）",
+            desc: "1918 年落成的歷史建築，就座落在 Miramar Beach 沙灘正前方！大片玻璃窗與加熱戶外露台緊鄰海岸線，提供經典牛排、現流海鮮與招牌海鮮濃湯。",
+            meta: ["🏖️ 特色：走出露台就是沙灘", "🥩 必點：海鮮濃湯、牛排"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Miramar+Beach+Restaurant+Half+Moon+Bay"
+          }
+        ],
+        stops: [
+          {
+            type: "drive", time: "10:00 – 10:45", tag: "🚗 公路駕駛 · 45 分鐘",
+            title: "Sunnyvale 出發 → 沿 I-280 & Skyline Blvd 進山",
+            desc: "走 I-280 N 接 Hwy 92 W，再轉入風景優美的 Skyline Blvd (Hwy 35 S)。山脊公路兩旁是高聳紅木與針葉林，天氣好時能遠眺矽谷與太平洋。",
+            meta: ["🛣️ 路線：I-280 N → Hwy 92 W → Hwy 35 S"]
+          },
+          {
+            type: "trail", time: "10:45 – 12:30", tag: "🌲 森林步道 · 1 小時 45 分",
+            title: "Purisima Creek Redwoods Open Space Preserve（紅木健行）",
+            desc: "推薦從北側 Skyline Blvd 停車場（North Ridge Trailhead）進入，走 North Ridge Trail 接一小段 Harkins Ridge 或原路折返，全程樹蔭遮蔽、空氣清新。",
+            meta: ["🥾 距離：約 3 – 3.5 miles（輕鬆好走）", "🅿️ 停車：免費（Skyline 入口車位有限）"],
+            mapLabel: "📍 導航至 North Ridge 停車場 →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Purisima+Creek+Redwoods+Open+Space+Preserve+Skyline+Blvd"
+          },
+          {
+            type: "drive", time: "12:30 – 13:00", tag: "🚗 下山看海 · 30 分鐘",
+            title: "沿 Hwy 92 W 下山前往 Half Moon Bay 海岸",
+            desc: "離開森林後接回 Hwy 92 W 一路下坡，穿越山谷後蔚藍太平洋隨即映入眼簾，接著沿 Hwy 1 北上抵達餐廳。"
+          },
+          {
+            type: "food", isRestaurantSlot: true, time: "13:00 – 14:30", tag: "🍽️ 海景午餐 · 1 小時 30 分"
+          },
+          {
+            type: "coast", time: "14:30 – 15:30", tag: "🌊 海岸生態 · 1 小時",
+            title: "Fitzgerald Marine Reserve（柏樹隧道與海豹保護區）",
+            desc: "穿過夢幻的百年老柏樹林蔭道（Cypress Tree Tunnel），走到海崖邊俯瞰大片潮間帶與慵懶曬太陽的野生港灣海豹（Harbor Seals）。",
+            meta: ["🦭 看點：野生海豹、柏樹林、潮間帶", "🅿️ 免費停車場"],
+            mapLabel: "📍 導航至 Fitzgerald Marine Reserve →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Fitzgerald+Marine+Reserve+Moss+Beach"
+          },
+          {
+            type: "coast", time: "15:30 – 16:45", tag: "🌊 斷崖公路與沙灘 · 1 小時 15 分",
+            title: "Devil's Slide Trail 海岸斷崖步道 & 咖啡時間",
+            desc: "沿著 Highway 1 北上 10 分鐘到 Devil's Slide Trail（1.3 miles 平坦懸崖步道）看海浪拍岸；若想踏沙也可改去南邊的 Poplar Beach 看夕陽。",
+            meta: ["📸 拍照點：Devil's Slide 觀景台、Gray Whale Cove"],
+            mapLabel: "📍 導航至 Devil's Slide Trail →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Devil's+Slide+Trail+South+Parking+Lot"
+          },
+          {
+            type: "drive", time: "16:45 – 18:00", tag: "🚗 夕陽返程 · 約 55–70 分鐘",
+            title: "沿 Hwy 92 E → I-280 S 返回 Sunnyvale",
+            desc: "經 Hwy 92 接上沿 Crystal Springs 水庫的 I-280 南下，18:00 前輕鬆回到家。",
+            meta: ["🏡 預計抵達：17:45 – 18:00"]
+          }
+        ]
+      },
+
+      b: {
+        theme: "theme-b",
+        badge: "🌾 海岸懸崖步道 × ⛵ 遊艇港午餐 × 🏡 彩色海濱小鎮",
+        title: "方案二：Santa Cruz & Capitola 陽光海灣度假線",
+        sub: "想走「開闊海崖＋南灣海灘小鎮」度假感就選這條！先在海崖邊的 Wilder Ranch 健行，中午到遊艇港吃海鮮，下午逛彩色小屋林立的 Capitola 海灘。",
+        stats: [
+          { label: "行程時間", value: "10:00 – 18:00 (8 小時)" },
+          { label: "預估總車程", value: "約 2 小時 10 分 / 85 mi" },
+          { label: "步道難度", value: "平坦海崖 (約 3–4 mi)" },
+          { label: "適合風格", value: "陽光海岸、海灣小鎮散步" }
+        ],
+        route: ["🏠 Sunnyvale", "🌾 Wilder Ranch 海崖步道", "⛵ Santa Cruz Harbor 午餐", "🏖️ West Cliff & Capitola", "🏠 Sunnyvale"],
+        timeMix: { drive: 27, trail: 23, food: 19, coast: 31, labels: ["開車 ~2.2h", "海崖健行 ~1.8h", "海港午餐 ~1.5h", "海灘小鎮 ~2.5h"] },
+        fullMapUrl: "https://www.google.com/maps/dir/Sunnyvale,+CA/Wilder+Ranch+State+Park,+1401+Coast+Rd,+Santa+Cruz,+CA/The+Crow's+Nest,+2218+E+Cliff+Dr,+Santa+Cruz,+CA/Capitola+Beach,+Capitola,+CA/Sunnyvale,+CA",
+        restaurants: [
+          {
+            name: "The Crow's Nest",
+            badge: "海港全景",
+            short: "Santa Cruz 遊艇港第一排、海鮮與海灘景觀",
+            title: "The Crow's Nest（Santa Cruz 遊艇港海景餐廳）",
+            desc: "Santa Cruz 最經典的海景餐廳！面對遊艇港與燈塔（Walton Lighthouse），一樓提供正式午餐（11:30–14:30/15:00），二樓 Breakwater Bar 則有輕鬆的露天海景座位。",
+            meta: ["⛵ 景觀：遊艇港＋海灣沙灘全景", "🍤 推薦：海鮮沙拉、炸魚薯條、季節鮮魚"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=The+Crow's+Nest+Santa+Cruz"
+          },
+          {
+            name: "Shadowbrook (Rock Room)",
+            badge: "週末限定",
+            short: "纜車進場、溪畔花園（僅週五～日中午開）",
+            title: "Shadowbrook Rock Room（百年溪畔花園酒廊）",
+            desc: "Capitola 最著名的浪漫地標，搭紅色小纜車下山進入溪畔花園！注意主餐廳傍晚才開，但 Rock Room Lounge 週五至週日 12:00 PM 就開放，可享輕食與調酒。",
+            meta: ["🚋 亮點：免費搭復古紅色纜車", "⏰ 注意：週五～日 12:00 開門（週一～四 15:30 才開）"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Shadowbrook+Restaurant+Capitola"
+          },
+          {
+            name: "Zelda's on the Beach",
+            badge: "沙灘露天",
+            short: "就在 Capitola 沙灘上、彩色小屋旁",
+            title: "Zelda's on the Beach（Capitola 沙灘露台餐廳）",
+            desc: "就位在 Capitola Village 沙灘正前方、彩色海濱小屋旁邊！可以一邊看衝浪客與海灣景色，一邊吃加州海岸早午餐或海鮮漢堡。",
+            meta: ["🏖️ 位置：直接面向 Capitola 沙灘", "🍹 氣氛：輕鬆海灘度假風"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Zelda's+on+the+Beach+Capitola"
+          }
+        ],
+        stops: [
+          {
+            type: "drive", time: "10:00 – 10:50", tag: "🚗 公路駕駛 · 50 分鐘",
+            title: "Sunnyvale 出發 → 沿 Hwy 17 翻越聖克魯茲山",
+            desc: "走 Hwy 85 接 Hwy 17 S 穿越山林直達 Santa Cruz，接著沿 Hwy 1 N 開約 5 分鐘抵達海岸邊的 Wilder Ranch。",
+            meta: ["🛣️ 路線：Hwy 85 → Hwy 17 S → Hwy 1 N"]
+          },
+          {
+            type: "trail", time: "10:50 – 12:40", tag: "🥾 海岸步道 · 1 小時 50 分",
+            title: "Wilder Ranch State Park（Old Cove Landing 海崖步道）",
+            desc: "絕美的海岸牧場州立公園！走平坦好走的 Old Cove Landing Trail，一路緊貼太平洋海蝕洞與懸崖草坡，幾乎全程都能看見海浪與海鳥。",
+            meta: ["🥾 距離：約 3 – 4 miles（幾乎零爬升）", "🅿️ 停車費：State Park 每日 $10（可刷卡）"],
+            mapLabel: "📍 導航至 Wilder Ranch State Park →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Wilder+Ranch+State+Park+Santa+Cruz"
+          },
+          {
+            type: "drive", time: "12:40 – 13:00", tag: "🚗 海岸移動 · 20 分鐘",
+            title: "沿著海邊開往 Santa Cruz 遊艇港",
+            desc: "從公園開進 Santa Cruz 市區，沿途可先經過 Natural Bridges 與熱鬧的海濱大道。"
+          },
+          {
+            type: "food", isRestaurantSlot: true, time: "13:00 – 14:30", tag: "🍽️ 海景午餐 · 1 小時 30 分"
+          },
+          {
+            type: "coast", time: "14:30 – 15:30", tag: "🌊 燈塔海崖 · 1 小時",
+            title: "West Cliff Drive & Natural Bridges 海蝕拱門",
+            desc: "吃飽後沿著 West Cliff Drive 看 Steamer Lane 衝浪高手，再到 Natural Bridges State Beach 欣賞海面上的天然岩石拱門。",
+            meta: ["🏄 看點：Steamer Lane 衝浪、海蝕拱門", "🚶 平坦海濱步道很好散步"],
+            mapLabel: "📍 導航至 Natural Bridges State Beach →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Natural+Bridges+State+Beach+Santa+Cruz"
+          },
+          {
+            type: "coast", time: "15:30 – 16:45", tag: "🌊 夢幻海濱小鎮 · 1 小時 15 分",
+            title: "Capitola Village 彩色小屋與沙灘喝咖啡",
+            desc: "開往充滿地中海風情的 Capitola Village！在碼頭與七彩繽紛的 Venetian Court 小屋前拍照、在海灘漫步，順便買杯咖啡或冰淇淋。",
+            meta: ["📸 必拍：Capitola 彩色海濱小屋、Capitola Wharf"],
+            mapLabel: "📍 導航至 Capitola Beach →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Capitola+Beach+CA"
+          },
+          {
+            type: "drive", time: "16:45 – 18:00", tag: "🚗 北返回家 · 約 55–70 分鐘",
+            title: "沿 Hwy 17 N 返回 Sunnyvale",
+            desc: "從 Capitola 接 Hwy 1 N 轉 Hwy 17 N 北返，約 1 小時回到 Sunnyvale。",
+            meta: ["🏡 預計抵達：17:45 – 18:00"]
+          }
+        ]
+      },
+
+      c: {
+        theme: "theme-c",
+        badge: "🌉 金門大橋 × 🥾 山谷出海步道 × 🍽️ 水岸海鮮",
+        title: "方案三：Sausalito & Marin Headlands 峽灣大橋線",
+        sub: "想看世界級地標與舊金山海灣景緻！開車跨過金門大橋，走進通往太平洋黑沙灘的壯闊山谷步道，中午在 Sausalito 港邊吃海鮮看舊金山天際線。",
+        stats: [
+          { label: "行程時間", value: "10:00 – 18:00 (8 小時)" },
+          { label: "預估總車程", value: "約 2 小時 30 分 / 115 mi" },
+          { label: "步道難度", value: "輕鬆緩坡 (約 3.4 mi)" },
+          { label: "適合風格", value: "地標風景、大氣山海峽灣" }
+        ],
+        route: ["🏠 Sunnyvale", "🌉 金門大橋", "🥾 Tennessee Valley Trail", "🍽️ Sausalito 水岸午餐", "🌊 Rodeo Beach & Hawk Hill", "🏠 Sunnyvale"],
+        timeMix: { drive: 32, trail: 22, food: 19, coast: 27, labels: ["開車 ~2.5h", "山谷健行 ~1.8h", "水岸午餐 ~1.5h", "海灘大橋 ~2.2h"] },
+        fullMapUrl: "https://www.google.com/maps/dir/Sunnyvale,+CA/Tennessee+Valley+Trailhead,+Mill+Valley,+CA/Barrel+House+Tavern,+660+Bridgeway,+Sausalito,+CA/Rodeo+Beach,+Sausalito,+CA/Battery+Spencer,+Sausalito,+CA/Sunnyvale,+CA",
+        restaurants: [
+          {
+            name: "Barrel House Tavern",
+            badge: "天際線視野",
+            short: "海灣第一排露天甲板、舊金山天際線全景",
+            title: "Barrel House Tavern（Sausalito 水岸全景餐廳）",
+            desc: "位於 Sausalito 市中心水岸，幾乎每個座位與戶外甲板都能將舊金山天際線、天使島與海灣盡收眼底！每日 11:00 AM 起全天供應加州海岸料理與海鮮。",
+            meta: ["🌆 景觀：正對舊金山天際線與海灣", "🍔 推薦：海鮮料理、漢堡、精釀調酒"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Barrel+House+Tavern+Sausalito"
+          },
+          {
+            name: "Scoma's of Sausalito",
+            badge: "水上老牌",
+            short: "蓋在海灣木棧上的百年義式海鮮餐廳",
+            title: "Scoma's of Sausalito（漂浮海灣上的經典海鮮）",
+            desc: "整棟餐廳建在延伸進舊金山灣的木樁上，充滿經典航海懷舊氛圍！主打每日漁港直送的現流海鮮、蛤蜊濃湯與珍寶蟹（12:00 PM 開始營業）。",
+            meta: ["🦀 必點：Dungeness Crab、Clam Chowder", "🌊 體驗：坐在海面上的窗邊座位"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Scoma's+of+Sausalito"
+          },
+          {
+            name: "Fish.",
+            badge: "漁港排隊名店",
+            short: "遊艇港旁超新鮮魚塔可與蟹肉堡",
+            title: "Fish.（Clipper 遊艇港永續海鮮名店）",
+            desc: "北灣超人氣露天碼頭餐廳，氣氛輕鬆隨性！以極度新鮮的永續海鮮聞名，必點 Fish Tacos、Dungeness Crab Roll 與炸魚薯條（採現場候位不接受訂位）。",
+            meta: ["🌮 必點：Fish Tacos、Crab Roll", "💡 提示：無訂位制，建議 13:00 後錯開尖峰"],
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Fish+Restaurant+Sausalito"
+          }
+        ],
+        stops: [
+          {
+            type: "drive", time: "10:00 – 11:10", tag: "🚗 跨海大橋 · 70 分鐘",
+            title: "Sunnyvale 出發 → 跨越金門大橋進入 Marin",
+            desc: "沿 I-280 N 接 19th Ave 穿過舊金山公園綠帶，開上壯觀的金門大橋（Golden Gate Bridge）進入北灣 Marin County。",
+            meta: ["🛣️ 路線：I-280 N → Hwy 1 (19th Ave) → US-101 N", "💳 註：進舊金山方向需電子收費（FasTrak）"]
+          },
+          {
+            type: "trail", time: "11:10 – 12:50", tag: "🥾 山谷出海步道 · 1 小時 40 分",
+            title: "Tennessee Valley Trail（一路走向秘密海灣）",
+            desc: "不用像 Muir Woods 搶停車預約！這條平緩開闊的山谷步道兩旁是金黃與翠綠山丘，終點直達被懸崖包圍的 Tennessee Cove 黑色小海灣，往返約 3.4 miles。",
+            meta: ["🥾 距離：約 3.4 miles（平坦好走、免門票）", "🅿️ 停車：步道口免費停車場"],
+            mapLabel: "📍 導航至 Tennessee Valley Trailhead →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Tennessee+Valley+Trailhead+Mill+Valley"
+          },
+          {
+            type: "drive", time: "12:50 – 13:10", tag: "🚗 進港午餐 · 20 分鐘",
+            title: "開往充滿歐洲小鎮風情的 Sausalito",
+            desc: "離開山谷往南 15 分鐘，抵達依山傍海的藝術小鎮 Sausalito。"
+          },
+          {
+            type: "food", isRestaurantSlot: true, time: "13:10 – 14:40", tag: "🍽️ 水岸午餐 · 1 小時 30 分"
+          },
+          {
+            type: "coast", time: "14:40 – 16:35", tag: "🌊 海灘與金門大橋夕陽 · 1 小時 55 分",
+            title: "Rodeo Beach 黑沙灘 & Battery Spencer 大橋觀景台",
+            desc: "開進 Marin Headlands 的 Rodeo Beach 踩踩特別的鵝卵石沙灘、吹海風；回程前順道停在 Battery Spencer，從經典高處角度俯瞰金門大橋與舊金山黃昏。",
+            meta: ["📸 必拍：Battery Spencer 俯瞰金門大橋", "🌊 海灘：Rodeo Beach 免費停車"],
+            mapLabel: "📍 導航至 Rodeo Beach →",
+            mapUrl: "https://www.google.com/maps/search/?api=1&query=Rodeo+Beach+Sausalito"
+          },
+          {
+            type: "drive", time: "16:35 – 18:00", tag: "🚗 夕陽返程 · 約 75–85 分鐘",
+            title: "過金門大橋 → I-280 S 返回 Sunnyvale",
+            desc: "從 Marin Headlands 直接接上 US-101 S 過金門大橋，沿 I-280 S 一路順暢南下回到 Sunnyvale。",
+            meta: ["🏡 預計抵達：17:50 – 18:05"]
+          }
+        ]
+      }
+    };
+
+    let currentPlanKey = "a";
+    let currentFilter = "all";
+    let currentRestIndex = 0;
+
+    function renderPlan(key) {
+      currentPlanKey = key;
+      currentRestIndex = 0;
+      const plan = PLANS[key];
+
+      // Hero theme & content
+      const hero = document.getElementById("hero");
+      hero.className = "hero " + (plan.theme || "");
+      document.getElementById("hero-badge").textContent = plan.badge;
+      document.getElementById("hero-title").textContent = plan.title;
+      document.getElementById("hero-sub").textContent = plan.sub;
+
+      document.getElementById("stats-grid").innerHTML = plan.stats.map(s => `
+        <div class="stat-card">
+          <div class="stat-label">${s.label}</div>
+          <div class="stat-value">${s.value}</div>
+        </div>
+      `).join("");
+
+      // Route flow
+      document.getElementById("route-flow").innerHTML = plan.route.map((r, i) =>
+        `<span class="route-pill">${r}</span>${i < plan.route.length - 1 ? '<span class="route-arrow">→</span>' : ''}`
+      ).join("");
+
+      // Time bar
+      const m = plan.timeMix;
+      document.getElementById("time-bar").innerHTML = `
+        <div class="tb-drive" style="width:${m.drive}%"></div>
+        <div class="tb-trail" style="width:${m.trail}%"></div>
+        <div class="tb-food" style="width:${m.food}%"></div>
+        <div class="tb-coast" style="width:${m.coast}%"></div>
+      `;
+      const colors = ["var(--drive)", "var(--forest)", "var(--sunset)", "var(--ocean)"];
+      document.getElementById("time-legend").innerHTML = m.labels.map((lbl, idx) =>
+        `<span class="legend-item"><i class="dot" style="background:${colors[idx]}"></i> ${lbl}</span>`
+      ).join("");
+
+      document.getElementById("full-map-link").href = plan.fullMapUrl;
+
+      // Render restaurant options
+      renderRestaurants(plan);
+
+      // Render timeline
+      renderTimeline(plan);
+    }
+
+    function renderRestaurants(plan) {
+      const container = document.getElementById("rest-options");
+      container.innerHTML = plan.restaurants.map((r, idx) => `
+        <div class="rest-option ${idx === currentRestIndex ? 'selected' : ''}" onclick="selectRestaurant(${idx})">
+          <div class="rest-name">
+            <span>${idx + 1}. ${r.name}</span>
+            <span class="tag tag-food">${r.badge}</span>
+          </div>
+          <div class="rest-note">${r.short}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTimeline(plan) {
+      const timeline = document.getElementById("timeline");
+      timeline.innerHTML = plan.stops.map(stop => {
+        const isRest = stop.isRestaurantSlot;
+        const rest = isRest ? plan.restaurants[currentRestIndex] : null;
+        const title = isRest ? rest.title : stop.title;
+        const desc = isRest ? rest.desc : stop.desc;
+        const meta = isRest ? rest.meta : stop.meta;
+        const mapUrl = isRest ? rest.mapUrl : stop.mapUrl;
+        const mapLabel = isRest ? `📍 導航至 ${rest.name} →` : stop.mapLabel;
+        const hiddenClass = (currentFilter !== "all" && currentFilter !== stop.type) ? "hidden" : "";
+
+        return `
+          <article class="stop-card type-${stop.type} ${hiddenClass}" data-type="${stop.type}">
+            <span class="stop-dot"></span>
+            <div class="stop-header">
+              <span class="stop-time">${stop.time}</span>
+              <span class="tag tag-${stop.type}">${stop.tag}</span>
+            </div>
+            <h3 class="stop-title">${title}</h3>
+            <p class="stop-desc">${desc}</p>
+            ${meta ? `<div class="stop-meta">${meta.map(x => `<span>${x}</span>`).join("")}</div>` : ""}
+            ${mapUrl ? `<a class="map-link" target="_blank" rel="noopener" href="${mapUrl}">${mapLabel}</a>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.selectRestaurant = function(idx) {
+      currentRestIndex = idx;
+      const plan = PLANS[currentPlanKey];
+      renderRestaurants(plan);
+      renderTimeline(plan);
+    };
+
+    // Plan tabs
+    document.querySelectorAll(".plan-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".plan-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderPlan(tab.dataset.plan);
+      });
+    });
+
+    // Category filter
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".stop-card").forEach(card => {
+          card.classList.toggle("hidden", currentFilter !== "all" && card.dataset.type !== currentFilter);
+        });
+      });
+    });
+
+    // Checklist
+    document.querySelectorAll('#checklist input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener("change", e => {
+        e.target.closest("li").classList.toggle("checked", e.target.checked);
+      });
+    });
+
+    // Init
+    renderPlan("a");
+  </script>
+</body>
+</html>
